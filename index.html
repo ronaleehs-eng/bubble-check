@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>버블 진단 — 하워드 막스 10개 기준 체크리스트</title>
+  <meta name="description" content="하워드 막스 메모 기반 자산/투자 버블 진단 체크리스트. 10개 항목을 클릭하면 점수·진단 단계·권장 전략이 실시간으로 나옵니다." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== 헤더 ===== -->
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Howard Marks Bubble Diagnosis · 엘리트클럽</p>
+      <h1>버블 진단 체크리스트</h1>
+      <p class="subtitle">하워드 막스 메모(2000 · 2025)에서 추출한 10개 심리 신호로 지금이 버블인지 진단합니다.</p>
+
+      <div class="target-row">
+        <label for="targetInput">진단 대상</label>
+        <input id="targetInput" type="text"
+               placeholder="예: 미국 AI 주식, 비트코인, 코스피 반도체…" />
+        <span class="date-chip">날짜 <b id="today">—</b></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== 실시간 결과 패널 (상단 고정) ===== -->
+  <div id="panel" class="result-panel" data-stage="safe">
+    <div class="container panel-inner">
+      <div class="panel-score">
+        <span class="score-label">버블 신호 점수</span>
+        <span class="score-value"><b id="scoreNum">0</b><i>/ 10</i></span>
+      </div>
+      <div class="panel-mid">
+        <div id="stageBadge" class="stage-badge">✅ 안전 구간</div>
+        <div class="gauge"><div id="gaugeFill" class="gauge-fill"></div></div>
+        <div class="panel-meta">
+          <span id="countSummary">해당 0 · 부분 0 · 미해당 0 · 미확인 10</span>
+        </div>
+      </div>
+      <div class="panel-conf"><span id="confNote"></span></div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ===== 체크리스트 ===== -->
+    <section>
+      <h2>① 10개 항목 진단</h2>
+      <p class="section-help">각 항목을 <b>해당 / 부분 해당 / 미해당 / 미확인</b> 중에서 고르세요. 점수는 자동으로 계산됩니다. (해당 1점 · 부분 해당 0.5점)</p>
+      <div id="checklist" class="checklist"></div>
+    </section>
+
+    <!-- ===== 권장 전략 (현재 단계) ===== -->
+    <section>
+      <h2>② 현재 점수에 따른 권장 전략</h2>
+      <div class="strategy-card">
+        <div class="strategy-top">
+          <span id="strategyStage" class="strategy-stage stage-safe">✅ 안전 구간</span>
+          <span id="strategyRange" class="strategy-range">점수 구간 0 ~ 2점대</span>
+        </div>
+        <dl class="strategy-list">
+          <dt>핵심 행동 원칙</dt><dd id="strategyPrinciple">—</dd>
+          <dt>권장 전략</dt><dd id="strategyStrategy">—</dd>
+          <dt>주의 신호</dt><dd id="strategyWarning">—</dd>
+        </dl>
+      </div>
+
+      <h3 class="sub-h">점수 구간별 전략 한눈에 보기</h3>
+      <div class="table-scroll">
+        <table id="stageTable" class="data-table">
+          <thead>
+            <tr><th>점수 구간</th><th>진단 단계</th><th>핵심 행동 원칙</th><th>권장 전략</th><th>주의 신호</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== AI 5층 케이크 ===== -->
+    <section>
+      <h2>③ AI 5-Layer Cake — 층별 투자 확실성</h2>
+      <p class="section-help">버블 경고 구간(7개+)일 때 층이 낮을수록(에너지·반도체) 현금흐름이 확실해 상대적으로 안전합니다.</p>
+      <div class="table-scroll">
+        <table id="layerTable" class="data-table">
+          <thead>
+            <tr><th>층</th><th>섹터</th><th>대표 종목</th><th>수익 확실성</th><th>버블 7개+ 시 권장 비중</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 역사별 버블 비교 ===== -->
+    <section>
+      <h2>④ 역사별 버블 비교</h2>
+      <p class="section-help">과거 버블들이 10개 기준에 얼마나 들어맞았는지 (O=해당, △=부분, X=미해당). 맨 오른쪽에 내 진단 결과가 함께 표시됩니다.</p>
+      <div class="table-scroll">
+        <table id="historyTable" class="data-table history">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== 명언 ===== -->
+    <section>
+      <h2>⑤ 하워드 막스 핵심 명언</h2>
+      <div id="quotes" class="quotes"></div>
+    </section>
+
+    <!-- ===== 공유 ===== -->
+    <section class="share-section">
+      <h2>⑥ 결과 공유</h2>
+      <p class="section-help">아래 버튼을 누르면 지금 입력한 진단 대상·판정·메모가 담긴 링크가 복사됩니다. 그 링크로 접속하면 동일한 진단 상태가 그대로 복원됩니다. (서버 저장 없음)</p>
+      <div class="share-row">
+        <button id="shareBtn" type="button" class="share-btn">🔗 결과 링크 복사</button>
+        <input id="shareUrl" type="text" class="share-url" readonly placeholder="복사된 링크가 여기에 표시됩니다" />
+      </div>
+    </section>
+
+    <!-- ===== 엘리트클럽 종합 결과 ===== -->
+    <section class="agg-section">
+      <h2>⑦ 엘리트클럽 종합 결과</h2>
+      <p class="section-help">내 평가를 익명으로 제출하면, 클럽 구성원 전체의 평가가 한데 모여 평균·분포로 표시됩니다.</p>
+
+      <div class="submit-row">
+        <button id="submitBtn" type="button" class="submit-btn">📤 내 평가 제출하기</button>
+        <span id="submitStatus" class="submit-status"></span>
+      </div>
+
+      <div id="aggNotice" class="agg-notice"></div>
+
+      <div class="agg-controls">
+        <button id="aggRefresh" type="button" class="agg-refresh">↻ 새로고침</button>
+      </div>
+
+      <div id="aggBody" class="agg-body"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>이 체크리스트는 하워드 막스 메모(bubble.com 2000 · On Bubble Watch 2025 · Is It a Bubble? 2025)에서 추출한 기준입니다.</p>
+      <p class="disclaimer">⚠️ 본 도구는 정보 제공·교육 목적이며 <b>투자 권유가 아닙니다.</b> 모든 투자 판단과 책임은 이용자 본인에게 있습니다.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
